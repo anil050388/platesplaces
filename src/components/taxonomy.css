@@ -1,0 +1,63 @@
+/* ======= TAXONOMY PAGE ======= */
+/* This file is intentionally scoped using the #taxonomy id so it won't
+   affect other pages when both CSS files are loaded. */
+
+#taxonomy{
+  display:grid;
+  place-items:center;
+  padding: 30px 18px 40px;
+}
+
+/* Reuse the same card style but scoped */
+#taxonomy .hero{
+  width: min(860px, 96vw);
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+}
+#taxonomy .title{
+  font-size: clamp(28px, 7vw, 48px);
+  margin: 0 0 8px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #fff, rgba(var(--accent),1), #fff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#taxonomy .subtitle{ margin: 0; opacity: .85; }
+
+/* Optional placeholders for future search UI  */
+.taxo-section{ width:min(1100px,96vw); margin: 18px auto 0; padding: 0 6px; }
+.taxo-panel{
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+}
+
+/* Example search bar (style when you add inputs) */
+.taxo-bar{
+  display: grid; grid-template-columns: 1fr auto; gap: 10px;
+  align-items: center;
+}
+.taxo-input{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.25);
+  color: #fff;
+}
+.taxo-btn{
+  padding: 12px 16px; border-radius: 12px; border: 0;
+  font-weight: 700; color:#0b1020; cursor: pointer;
+  background: linear-gradient(180deg, rgba(90,220,255,1), rgba(160,245,255,1));
+  box-shadow: 0 10px 24px rgba(90,220,255,.35), inset 0 1px 0 rgba(255,255,255,.6);
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px){
+  #taxonomy .hero{ padding: 22px; }
+  .taxo-bar{ grid-template-columns: 1fr; }
+}

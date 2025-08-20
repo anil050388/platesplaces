@@ -1,0 +1,94 @@
+/* ======= HEADER (desktop + burger drawer) ======= */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(10px);
+  background: rgba(0,0,0,0.25);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Inner container */
+.header-inner {
+  max-width: 1100px; margin: 0 auto; padding: 12px 20px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;  /* brand | spacer | nav/burger */
+  align-items: center; gap: 12px;
+}
+
+/* Brand (PlatesPlaces⁺) */
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: inherit;
+}
+.brand-title{
+  font-weight: 800; letter-spacing: .3px;
+  font-size: clamp(16px, 2.6vw, 18px);
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+/* circled '+' */
+.brand-plus{
+  display: inline-grid; place-items: center;
+  width: 18px; height: 18px; border-radius: 999px;
+  background: linear-gradient(180deg, #08b1a6, #54e3d8);
+  color: #0b1020; font-weight: 900; font-size: 12px;
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: 0 4px 12px rgba(8,177,166,.35), inset 0 1px 0 rgba(255,255,255,.75);
+  transform: translateY(-1px);
+}
+
+/* Desktop nav (pinned right) */
+/* Desktop nav (pinned right) */
+.nav {
+  display: flex;
+  gap: 12px;
+  justify-self: end;
+  margin-top: 6px;           /* <— tiny breathing room above the buttons */
+}
+.nav a{
+  text-decoration:none; color:rgba(255,255,255,.92);
+  padding:8px 12px; border-radius:12px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  transition: transform .2s ease, background .2s ease;
+}
+.nav a:hover{ transform: translateY(-1px); background: rgba(255,255,255,.06); }
+
+
+/* Burger button (hidden wide; right-aligned on narrow) */
+.burger{
+  display:none;
+  justify-self: end;
+  appearance:none; border:0; background:transparent; color:inherit;
+  padding:8px; border-radius:10px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+}
+.burger:focus-visible{ outline:2px solid rgba(90,220,255,.9); }
+
+/* Drawer (mobile/tablet) */
+.drawer{
+  display:none; overflow:hidden; transform-origin: top;
+  background: rgba(0,0,0,0.32);
+  border-top:1px solid rgba(255,255,255,.10);
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.drawer-nav{ display:grid; gap:10px; padding:10px 16px 14px; }
+.drawer-nav a{
+  text-decoration:none; color:rgba(255,255,255,.95);
+  padding:10px 12px; border-radius:12px; text-align:left;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.04);
+}
+
+/* Breakpoint: switch to burger menu */
+@media (max-width: 900px){
+  .nav{ display:none; }
+  .burger{ display:inline-flex; }
+  .drawer{ display:block; }
+  .header-inner{ grid-template-columns: auto 1fr auto; }
+}
+
+/* A11y helper (already defined globally, but add here if needed) */
+.visually-hidden {
+  position:absolute !important; height:1px; width:1px; overflow:hidden;
+  clip:rect(1px,1px,1px,1px); white-space:nowrap;
+}

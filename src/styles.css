@@ -1,0 +1,39 @@
+/* ============= GLOBALS (no component-specific rules here) ============= */
+:root{
+  --bg1: 20,20,45;
+  --bg2: 30,35,90;
+  --fg: 255,255,255;
+  --accent: 90,220,255;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+
+body{
+  font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: rgb(var(--fg));
+  background:
+    radial-gradient(1200px 800px at 10% 10%, rgba(var(--accent),0.12), transparent 50%),
+    radial-gradient(1000px 700px at 90% 20%, rgba(255,140,210,0.10), transparent 55%),
+    linear-gradient(120deg, rgba(var(--bg1),1), rgba(var(--bg2),1));
+  overflow-x: hidden;
+}
+
+/* Page shell: Header | Main | Footer */
+.page{
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* Utilities */
+.hidden { display:none !important; }
+.visually-hidden {
+  position:absolute !important; height:1px; width:1px; overflow:hidden;
+  clip:rect(1px,1px,1px,1px); white-space:nowrap;
+}
+
+/* Global responsive helpers (breakpoints) */
+@media (prefers-reduced-motion: reduce){
+  * { animation: none !important; transition: none !important; }
+}
