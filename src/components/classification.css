@@ -1,0 +1,25 @@
+/* Small, page-specific touches for the classification view */
+
+.mode-classification .title .subhead {
+  color: rgba(255,255,255,.85);
+  margin-left: .4ch;
+  font-weight: 800;
+  text-transform: lowercase;
+}
+
+.mode-classification .title .sep {
+  opacity: .6;
+  margin: 0 .4ch;
+  font-weight: 900;
+}
+
+/* Note shown when we show a capped set of results (limit=5) */
+.cap-note{
+  margin:12px 0 0;
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(120, 200, 255, .10);
+  border:1px solid rgba(120, 200, 255, .35);
+  color:#cfefff;
+  font-size: 0.95rem;
+}

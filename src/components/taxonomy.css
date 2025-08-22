@@ -1,63 +1,221 @@
-/* ======= TAXONOMY PAGE ======= */
-/* This file is intentionally scoped using the #taxonomy id so it won't
-   affect other pages when both CSS files are loaded. */
+/* ======= TAXONOMY — glass gradient, soft neon accents ======= */
+
+:root{
+  --bg: #0b1020;
+  --panel: rgba(255,255,255,.06);
+  --panel-strong: rgba(255,255,255,.10);
+  --border: rgba(255,255,255,.14);
+  --text: #e9f0fb;
+  --muted: #b7c2d6;
+  --accent: 90,220,255;         /* rgb tuple */
+  --chip: rgba(255,255,255,.08);
+  --chip-ghost: rgba(255,255,255,.04);
+}
 
 #taxonomy{
-  display:grid;
-  place-items:center;
-  padding: 30px 18px 40px;
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 600px at 80% 35%, rgba(120, 60, 255, .12), transparent 60%),
+    radial-gradient(1200px 700px at 15% 65%, rgba(0, 200, 255, .12), transparent 60%),
+    linear-gradient(180deg, #0b1020 0%, #0a0f1c 100%);
+  color: var(--text);
+  display:grid; place-items:start center;
+  padding: 42px 18px 48px;
 }
 
-/* Reuse the same card style but scoped */
 #taxonomy .hero{
-  width: min(860px, 96vw);
-  padding: 28px;
-  border-radius: 24px;
-  background: rgba(255,255,255,0.07);
-  border: 1px solid rgba(255,255,255,0.12);
+  width:min(900px,96vw);
+  padding:28px 32px;
+  border-radius:24px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+  border:1px solid var(--border);
+  box-shadow: 0 22px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15);
   backdrop-filter: blur(10px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  margin: 40px 0 18px;
 }
+
 #taxonomy .title{
-  font-size: clamp(28px, 7vw, 48px);
-  margin: 0 0 8px;
-  font-weight: 800;
-  background: linear-gradient(90deg, #fff, rgba(var(--accent),1), #fff);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  margin:0 0 6px;
+  font-size: clamp(30px, 6vw, 56px);
+  font-weight: 900;
+  letter-spacing: .2px;
 }
-#taxonomy .subtitle{ margin: 0; opacity: .85; }
+#taxonomy .title .grad{
+  background: linear-gradient(90deg, #aaf2ff 0%, #6be4ff 40%, #c7f6ff 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+#taxonomy .subtitle{ margin:0; color: var(--muted); }
 
-/* Optional placeholders for future search UI  */
-.taxo-section{ width:min(1100px,96vw); margin: 18px auto 0; padding: 0 6px; }
+/* --- Search bar --- */
+.taxo-section{ width:min(1100px,96vw); margin: 14px auto 0; padding: 0 6px; }
 .taxo-panel{
-  padding: 16px 18px;
-  border-radius: 18px;
-  border: 1px solid rgba(255,255,255,.12);
-  background: rgba(255,255,255,.05);
+  position: sticky; top:10px; z-index:5;
+  display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center;
+  padding:14px;
+  background: var(--panel);
+  border:1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  backdrop-filter: blur(10px);
 }
 
-/* Example search bar (style when you add inputs) */
-.taxo-bar{
-  display: grid; grid-template-columns: 1fr auto; gap: 10px;
-  align-items: center;
-}
+.seg{ position:relative; display:inline-flex; align-items:center; background: rgba(255,255,255,.07);
+  border:1px solid var(--border); border-radius:12px; padding:2px 10px; }
+.seg-select{ appearance:none; border:0; outline:none; background:transparent; color:var(--text);
+  font-weight:700; letter-spacing:.2px; padding:8px 18px 8px 2px; cursor:pointer; }
+.seg-caret{ position:absolute; right:8px; opacity:.8; font-size:12px; pointer-events:none; }
+
+.taxo-input-wrap{ position:relative; }
+.search-ico{ position:absolute; left:10px; top:50%; transform:translateY(-50%); color:rgba(255,255,255,.8); }
 .taxo-input{
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,.18);
-  background: rgba(0,0,0,.25);
-  color: #fff;
+  width:100%; padding:12px 14px 12px 34px; border-radius:12px;
+  border:1px solid var(--border); background: rgba(8,12,24,.75); color:var(--text); outline:none;
+  font-size:clamp(14px,2.5vw,16px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
 }
+.taxo-input::placeholder{ color:rgba(255,255,255,.7); }
+.taxo-actions{ display:flex; gap:10px; }
+
 .taxo-btn{
-  padding: 12px 16px; border-radius: 12px; border: 0;
-  font-weight: 700; color:#0b1020; cursor: pointer;
-  background: linear-gradient(180deg, rgba(90,220,255,1), rgba(160,245,255,1));
-  box-shadow: 0 10px 24px rgba(90,220,255,.35), inset 0 1px 0 rgba(255,255,255,.6);
+  padding:12px 16px; border-radius:12px; border:0; font-weight:800; color:#062235; cursor:pointer;
+  background:linear-gradient(180deg, rgba(var(--accent),1), rgba(190,245,255,1));
+  box-shadow:0 14px 30px rgba(90,220,255,.35), inset 0 1px 0 rgba(255,255,255,.65);
+  transition: transform .18s ease, filter .18s ease;
+}
+.taxo-btn:hover{ transform: translateY(-1px); }
+.taxo-btn:disabled{ opacity:.6; cursor:not-allowed; }
+.taxo-btn.ghost{ background: transparent; border:1px solid var(--border); color: var(--text); box-shadow:none; }
+
+.taxo-btn:focus-visible, .seg-select:focus-visible, .taxo-input:focus-visible, .icon-btn:focus-visible{
+  outline:2px solid rgba(var(--accent),.9); outline-offset:2px; border-radius:12px;
 }
 
-/* Responsive tweaks */
-@media (max-width: 640px){
-  #taxonomy .hero{ padding: 22px; }
-  .taxo-bar{ grid-template-columns: 1fr; }
+/* Helper banner */
+.info-banner{
+  margin:12px 0 0; padding:12px 14px; border-radius:12px;
+  background:rgba(255,220,80,.08); border:1px solid rgba(255,220,80,.25); color:#ffeaa7;
+}
+
+/* Alerts & spinner */
+.spinner{ display:inline-block; width:18px; height:18px; }
+.spinner svg{ width:100%; height:100%; }
+.spinner circle{ fill:none; stroke: rgb(var(--accent)); stroke-width:4; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:60; animation:spin 1s linear infinite, dash 1.2s ease-in-out infinite; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@keyframes dash{ 0%{stroke-dashoffset:80} 50%{stroke-dashoffset:20} 100%{stroke-dashoffset:80} }
+.taxo-alert{ margin:12px 0; padding:10px 12px; border-radius:12px; font-size:14px; border:1px solid var(--border); }
+.taxo-alert.error{ background:rgba(255,70,70,.12); }
+.taxo-empty{ margin:14px 0; padding:16px; border-radius:14px; border:1px dashed var(--panel-strong); background:rgba(255,255,255,.04); text-align:center; }
+
+/* --- Results (cards) --- */
+.taxo-list{ margin-top:14px; display:grid; gap:12px; }
+
+.taxo-row{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px;
+  padding:16px; border-radius:18px; border:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 14px 32px rgba(0,0,0,.28);
+  opacity:0; /* animated in with GSAP */
+  transition: transform .16s ease, background .16s ease;
+}
+.taxo-row:hover{ transform:translateY(-1px); background:rgba(255,255,255,.06); }
+
+.code-badge{
+  font-variant-numeric: tabular-nums; padding:7px 11px; border-radius:999px;
+  background:linear-gradient(180deg, rgba(var(--accent),1), rgba(180,245,255,1));
+  color:#0b1020; font-weight:900; border:1px solid rgba(255,255,255,.45);
+}
+.code-badge.sm{ font-size:13px; }
+
+.row-main{ min-width:0; }
+.row-title{
+  font-weight:900; font-size:clamp(16px,3.4vw,19px); line-height:1.25; margin:2px 0;
+  text-wrap:balance;
+}
+.row-sub{ display:flex; flex-direction:column; gap:6px; color: var(--muted); }
+.row-class{ color: var(--text); opacity:.95; }
+.row-meta{ display:flex; gap:8px; flex-wrap:wrap; }
+.chip{
+  padding:6px 10px; border-radius:999px; border:1px solid var(--border);
+  background:var(--chip); color:var(--text);
+  font-size:clamp(11.5px,2.7vw,13px);
+}
+.chip.ghost{ background:var(--chip-ghost); }
+
+.row-actions{ display:flex; gap:8px; align-items:center; }
+.icon-btn{
+  padding:8px 12px; border-radius:10px; border:1px solid var(--border); background:var(--chip);
+  color:var(--text); font-weight:700; cursor:pointer; transition: filter .16s ease, transform .16s ease;
+  font-size:13px;
+}
+.icon-btn:hover{ filter:brightness(1.05); transform:translateY(-1px); }
+.icon-btn.chevron{ display:grid; place-items:center; width:36px; padding:0; }
+.icon-btn.chevron.open svg{ transform:rotate(180deg); }
+.icon-btn.chevron svg{ transition: transform .2s ease; }
+
+/* expandable details */
+.row-details{
+  grid-column: 1 / -1; height:0; overflow:hidden; border-top:1px dashed var(--border);
+  margin-top:10px; padding-top:10px;
+}
+.row-def{ margin:0 0 0.75rem; opacity:.97; line-height:1.55; font-size:0.98rem; }
+
+/* —— CRISP 3-LINE CLAMP (no fade) —— */
+.row-def.clamp{
+  line-clamp: 3;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.55;
+}
+
+/* Notes */
+.row-notes{ margin-top:8px; opacity:.94; }
+.row-notes strong{ display:block; margin-bottom:4px; color:#fff; }
+.notes-text{ display:block; white-space: pre-line; }
+.row-notes a{ color:#8ee7ff; text-decoration:underline; }
+
+/* highlight */
+.hl{ background:rgba(90,220,255,.25); padding:0 .1em; border-radius:3px; }
+
+/* ---------- Mobile re-flow & tweaks ---------- */
+@media (max-width: 560px){
+  #taxonomy{ padding:26px 12px 28px; }
+  #taxonomy .hero{ margin-top: 18px; padding:22px; border-radius:18px; }
+
+  .taxo-panel{ grid-template-columns:1fr; gap:8px; padding:10px; border-radius:14px; top:6px; }
+  .seg-select, .taxo-input, .taxo-btn{ font-size:13px; }
+  .taxo-btn{ padding:10px 14px; }
+
+  .taxo-row{
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "main actions"
+      "left left"
+      "details details";
+    padding:12px; border-radius:14px;
+  }
+  .row-left{ grid-area:left; }
+  .row-main{ grid-area:main; }
+  .row-actions{ grid-area:actions; }
+  .row-details{ grid-area:details; }
+
+  .row-title{ font-size:16px; }
+  .row-class{ font-size:13px; }
+  .chip{ font-size:11.5px; padding:4px 8px; }
+  .code-badge.sm{ font-size:11.5px; padding:5px 8px; }
+  .icon-btn{ font-size:12px; padding:7px 10px; }
+  .icon-btn.chevron{ width:32px; }
+}
+
+/* ---------- Tablet polish ---------- */
+@media (min-width: 561px) and (max-width: 900px){
+  .row-title{ font-size:17px; }
+  .taxo-row{ padding:14px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .taxo-row, .icon-btn, .taxo-btn{ transition:none !important; }
 }

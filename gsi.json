@@ -1,0 +1,12 @@
+[
+  {
+    "Create": {
+      "IndexName": "gsi-ClassificationPrefix",
+      "KeySchema": [
+        { "AttributeName": "ClassInitial",     "KeyType": "HASH"  },
+        { "AttributeName": "ClassificationLC", "KeyType": "RANGE" }
+      ],
+      "Projection": { "ProjectionType": "ALL" }
+    }
+  }
+]

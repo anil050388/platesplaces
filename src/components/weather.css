@@ -1,0 +1,231 @@
+/* =======================
+   Weather page — COMPLETE
+   ======================= */
+
+/* ----- Page shell ------------------------------------------------------ */
+.weather-shell {
+  position: relative;
+  min-height: calc(100vh - 140px);
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 3vw, 32px);
+  overflow: hidden;
+}
+
+/* animated background blobs (kept subtle; FX layer sits above them) */
+.bg-blob {
+  position: absolute;
+  width: 38vmax;
+  height: 38vmax;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .22;
+  pointer-events: none;
+}
+.bg-blob--1 { top:-10vmax; left:-8vmax; background:radial-gradient(closest-side,#5aa4ff,transparent 70%); }
+.bg-blob--2 { bottom:-12vmax; right:-10vmax; background:radial-gradient(closest-side,#b388ff,transparent 70%); }
+
+/* FX Layer (sits behind the card) */
+.fx-layer {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(25,33,54,.65), rgba(11,17,29,.9) 70%);
+}
+
+/* Sky pieces */
+.fx-sun {
+  position:absolute; width:160px; height:160px; top:6%; right:8%;
+  border-radius:50%;
+  background: radial-gradient(circle at 35% 35%, #fff7a8, #ffd057 40%, #ffb03b 60%, #ff9b00 70%, transparent 72%);
+  box-shadow:0 0 80px 20px rgba(255,200,20,.25);
+}
+.fx-cloud {
+  position:absolute; width:320px; height:120px;
+  background:
+    radial-gradient(60px 60px at 60px 70px, rgba(255,255,255,.9) 60%, transparent 61%),
+    radial-gradient(70px 70px at 130px 60px, rgba(255,255,255,.92) 60%, transparent 61%),
+    radial-gradient(60px 60px at 200px 70px, rgba(255,255,255,.9) 60%, transparent 61%),
+    radial-gradient(80px 80px at 160px 80px, rgba(255,255,255,.95) 60%, transparent 61%);
+  filter: blur(0.2px);
+  opacity: .85;
+}
+.fx-drop    { position:absolute; width:2px;  height:18px; background:rgba(132,173,255,.85); border-radius:1px; }
+.fx-flake   { position:absolute; width:10px; height:10px; border-radius:50%; background:linear-gradient(#fff,#e6f2ff); box-shadow:0 0 6px rgba(255,255,255,.7); }
+.fx-wind    { position:absolute; width:120px; height:6px; border-radius:12px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); filter: blur(1px); }
+.fx-fog     { position:absolute; width:180%; height:120px; background:linear-gradient(to bottom, rgba(200,210,230,.12), rgba(200,210,230,.08), rgba(200,210,230,.12)); border-radius:60px; filter: blur(6px); }
+.fx-flash   { position:absolute; inset:0; background:linear-gradient(120deg, rgba(255,255,255,0), rgba(255,255,255,.95), rgba(255,255,255,0)); mix-blend-mode:screen; opacity:0; }
+.fx-star    { position:absolute; width:3px; height:3px; border-radius:50%; background:#fff; }
+
+/* ----- Weather card ---------------------------------------------------- */
+.weather-card {
+  z-index: 1;
+  width: min(980px, 95vw);
+  background: #0f1524;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 28px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.25);
+  color: #eaf2ff;
+}
+
+.wlk-title { margin: 0 0 .25rem 0; font-size: clamp(1.25rem, 1rem + 1.4vw, 1.8rem); }
+.wlk-sub   { margin: 0 0 1rem 0; opacity: .9; }
+
+/* ----- Search bar ------------------------------------------------------ */
+.weather-search {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: .6rem;
+  align-items: center;
+  max-width: 760px;
+}
+@media (max-width: 680px) { .weather-search { grid-template-columns: 1fr; } }
+
+.weather-input {
+  height: 46px; padding: 0 0.95rem; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.14); background: #0c1220; color: #fff;
+  outline: none; transition: border-color .2s, background .2s, box-shadow .2s; appearance: none;
+}
+.weather-input::placeholder { color: rgba(255,255,255,0.62); }
+.weather-input:focus { border-color: rgba(99,179,237,0.9); background: #0b111d; box-shadow: 0 0 0 3px rgba(99,179,237,0.25); }
+.weather-input.is-invalid { border-color: rgba(255, 99, 132, 0.95); box-shadow: 0 0 0 3px rgba(255,99,132,0.25); }
+
+.btn { height: 46px; padding: 0 1rem; border: none; border-radius: 12px; cursor: pointer; font-weight: 700; letter-spacing: .2px; transform: translateZ(0); }
+.btn-primary { background: linear-gradient(180deg, #3194f6, #1671d9); color: #fff; }
+.btn-ghost   { background: #141c2d; color: #e9f2ff; border: 1px solid rgba(255,255,255,0.12); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.helper { grid-column: 1 / -1; font-size: .92rem; color: rgba(255,255,255,0.95); }
+.helper.error { color: #ff8aa1; }
+.locline { margin-top: .5rem; font-size: .95rem; color: #f0f6ff; }
+
+/* ----- Current card ---------------------------------------------------- */
+.forecast-single { display:flex; justify-content:center; margin-top:1rem; width:100%; z-index:1; }
+.forecast-card--xl { width: min(560px, 100%); padding: 1.15rem 1.25rem; }
+.forecast-card.crisp { background:#151d2b; border:1px solid rgba(255,255,255,0.16); border-radius:16px; box-shadow:0 14px 34px rgba(0,0,0,0.4); color:#eef5ff; }
+.forecast-card { position:relative; transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease; will-change:transform; }
+.forecast-card:hover { border-color: rgba(99,179,237,0.45); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+.fc-name { margin:0; font-weight:800; font-size:1.04rem; }
+.row { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.fc-temp { font-size:2.2rem; font-weight:900; letter-spacing:.2px; }
+.fc-meta { opacity:.98; font-size:.92rem; text-align:right; }
+.fc-icon { width:56px; height:56px; border-radius:12px; background:#0f1624; display:grid; place-items:center; }
+.fc-icon img { width:100%; height:100%; object-fit:contain; image-rendering:-webkit-optimize-contrast; }
+.fc-time { margin-top:8px; opacity:.9; font-size:.92rem; }
+
+/* Skeleton */
+.skel {
+  animation:pulse 1.2s ease-in-out infinite;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+  background-size:200% 100%; border-radius:16px; height:150px;
+}
+@keyframes pulse { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* ===== New Hourly 24 (SVG) ============================================ */
+.hourly-wrap { width: min(820px, 95vw); margin-top: 12px; }
+.hourly-header { display:flex; justify-content:space-between; align-items:baseline; font-weight:700; font-size:.95rem; margin-bottom:8px; }
+.hourly-title { opacity:.96; }
+.hourly-range { opacity:.85; font-weight:600; }
+
+.hourly-bars {
+  background:#151d2b;
+  border:1px solid rgba(255,255,255,0.14);
+  border-radius:14px;
+  box-shadow:0 10px 26px rgba(0,0,0,0.35);
+  padding:8px;
+}
+.hourly-svg { width:100%; height:auto; display:block; }
+.hourly-bar { fill: rgba(255,255,255,0.26); transition: fill .15s ease-out; }
+.hourly-bar:hover { fill: rgba(255,255,255,0.45); }
+
+/* Kill legacy classes if present */
+.hourly24, .hourly24__hdr, .hourly24__bars, .hbar, .hbar__x { all: unset; }
+
+/* ----- Radar card ------------------------------------------------------ */
+.radar-block {
+  width: min(820px, 95vw);
+  margin-top: 12px;
+  background: #151d2b;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+.radar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 14px 0;
+  color: #eaf2ff;
+}
+.radar-header h3 { margin: 0; font-size: 1rem; }
+.radar-hint { opacity: .8; font-size: .85rem; }
+.radar-map { height: 360px; width: 100%; }
+
+/* Controls */
+.radar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.rv-btn {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: #0f1626;
+  color: #eaf2ff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rv-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Timeline (with optional past→future tint) */
+.rv-range { flex: 1 1 auto; height:4px; border-radius:4px; background:#4b5563; appearance:none; outline:none; }
+.rv-range::-webkit-slider-thumb { appearance:none; width:14px; height:14px; border-radius:50%; background:#60a5fa; cursor:pointer; }
+.rv-range::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:#60a5fa; border:none; cursor:pointer; }
+.rv-range.pastfuture {
+  background: linear-gradient(
+    to right,
+    #4b5563 0% var(--pf-split, 100%),
+    #60a5fa var(--pf-split, 100%) 100%
+  );
+}
+
+.rv-time { min-width: 64px; text-align: right; opacity: .9; font-weight:600; }
+.rv-speed-wrap { display:flex; align-items:center; gap:6px; margin-left:6px; }
+.rv-speed-label { opacity:.8; font-size:.85rem; }
+.rv-speed { width:110px; accent-color:#60a5fa; }
+
+
+/* Windy radar embed container */
+.radar-embed-wrap {
+  width: min(820px, 95vw);
+  background: #151d2b;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+
+.radar-embed {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  background: #0e1423;
+}
+
+
+
+/* ----- Responsive ------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .weather-card { width: 92vw; }
+}
+@media (max-width: 600px) {
+  .weather-card { padding: 1rem; border-radius: 14px; }
+  .btn, .weather-input { width: 100%; }
+  .forecast-card--xl { width: 100%; }
+  .hourly-wrap, .radar-block { width: 100%; }
+}

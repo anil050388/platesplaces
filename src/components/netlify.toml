@@ -1,0 +1,11 @@
+[[redirects]]
+from = "/rv/*"
+to   = "https://tilecache.rainviewer.com/:splat"
+status = 200
+force  = true
+
+[[redirects]]
+from = "/rv2/*"
+to   = "https://api.rainviewer.com/:splat"
+status = 200
+force  = true

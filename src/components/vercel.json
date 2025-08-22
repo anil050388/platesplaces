@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/rv/(.*)",  "destination": "https://tilecache.rainviewer.com/$1" },
+    { "source": "/rv2/(.*)", "destination": "https://api.rainviewer.com/$1" }
+  ]
+}
